@@ -1,0 +1,9 @@
+# Local server log
+serve.log
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Dependencies (none used today, but future-proof)
+node_modules/

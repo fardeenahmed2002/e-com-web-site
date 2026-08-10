@@ -1,0 +1,45 @@
+/* ============================================================
+   email.jsw — transactional + contact email notifications
+   Requires Wix Mailbox or an SMTP provider configured at
+   Settings → Developer Tools → Email.
+   ============================================================ */
+import { sendEmail } from 'wix-email';
+import { siteConfig } from './site-config.jsw';
+
+/* ---------- Contact form notification ----------------------- */
+export async function sendContactNotification(enquiry) {
+  const subject = `[${siteConfig.brand}] New enquiry — ${enquiry.topic}`;
+  const body = [
+    `Name: ${enquiry.name}`,
+    `Email: ${enquiry.email}`,
+    `Phone: ${enquiry.phone || '—'}`,
+    `Topic: ${enquiry.topic}`,
+    '',
+    enquiry.message,
+  ].join('\n');
+
+  await sendEmail({
+    to: siteConfig.supportEmail,
+    from: 'no-reply@meridiansupply.example',   // must be a verified sender
+    replyTo: enquiry.email,
+    subject,
+    body,
+  });
+}
+
+/* ---------- Order update (shipped) ---------------------------
+   Called from a Wix Stores automation (no Velo needed for the
+   standard flow) OR from a cron job watching order status.    */
+export async function sendOrderStatusEmail({ to, orderNumber, status, trackingUrl }) {
+  await sendEmail({
+    to,
+    from: 'no-reply@meridiansupply.example',
+    subject: `Order #${orderNumber} is ${status.toLowerCase()}`,
+    body: [
+      `Thanks for shopping with ${siteConfig.brand}.`,
+      '',
+      `Your order #${orderNumber} is ${status.toLowerCase()}.`,
+      trackingUrl ? `Track it here: ${trackingUrl}` : '',
+    ].filter(Boolean).join('\n'),
+  });
+}

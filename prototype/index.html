@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Supply Co. — Executive accessories, made properly</title>
+<meta name="description" content="Premium executive accessories: full-grain leather briefcases, brass desk lamps, walnut pens and more. Free shipping over $150, 30-day returns, 10-year warranty.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <p class="utility-bar__msg">Free shipping over $150 · 30-day returns · 10-year warranty</p>
+      <nav class="utility-bar__links" aria-label="Utility links">
+        <a href="faq.html">Help &amp; FAQ</a>
+        <a href="returns.html">Shipping &amp; Returns</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </div>
+  <div class="container">
+    <div class="header-main">
+      <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span data-icon="menu"></span></button>
+      <a class="logo" href="index.html" aria-label="Meridian Supply Co. — home">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="logo__text">Meridian<em>Supply Co.</em></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <button class="icon-btn nav-close" data-nav-close type="button" aria-label="Close menu"><span data-icon="close"></span></button>
+        <ul>
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="shop.html">Shop</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-block nav-cta" href="shop.html">Shop the collection</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" data-search-toggle type="button" aria-label="Search products" aria-expanded="false" aria-controls="search-overlay"><span data-icon="search"></span></button>
+        <button class="icon-btn cart-btn" data-cart-open type="button" aria-label="Open cart"><span data-icon="cart"></span><span class="cart-badge" data-cart-count hidden>0</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="search-overlay" data-search-overlay id="search-overlay" hidden>
+    <div class="container">
+      <form class="search-form" data-search-form action="shop.html" method="get" role="search">
+        <label class="sr-only" for="global-search">Search products</label>
+        <input id="global-search" type="search" name="q" placeholder="Search pens, briefcases, desk organisers…" autocomplete="off">
+        <button class="icon-btn" data-search-close type="button" aria-label="Close search"><span data-icon="close"></span></button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Executive accessories, made properly</p>
+        <h1>Work with tools that outlast the trend.</h1>
+        <p class="hero__lede">Full-grain leather, solid brass and honest materials. Meridian Supply Co. builds the briefcases, pens and desk pieces that make a workspace feel intentional — designed to be repaired, not replaced.</p>
+        <div class="hero__actions">
+          <a class="btn btn-primary btn-lg" href="shop.html">Shop the collection</a>
+          <a class="btn btn-secondary btn-lg" href="about.html">Our story</a>
+        </div>
+        <div class="hero__trust">
+          <span><span data-icon="truck"></span> Free shipping over $150</span>
+          <span><span data-icon="shield"></span> 10-year warranty</span>
+          <span><span data-icon="refresh"></span> 30-day returns</span>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="assets/img/hero-main.svg" alt="Executive leather briefcase beside a brass desk lamp" width="960" height="800">
+        <div class="hero__card">
+          <span class="badge badge--sale">Sale</span>
+          <span><strong>Executive Briefcase</strong> now $239</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="value-props" aria-label="Why shop with us">
+    <div class="container">
+      <div class="value-props__grid">
+        <div class="value-prop"><span data-icon="truck"></span><div><h3>Free shipping over $150</h3><p>Tracked delivery on every qualifying order.</p></div></div>
+        <div class="value-prop"><span data-icon="shield"></span><div><h3>10-year warranty</h3><p>On every product, no paperwork needed.</p></div></div>
+        <div class="value-prop"><span data-icon="refresh"></span><div><h3>30-day returns</h3><p>No questions asked, prepaid label included.</p></div></div>
+        <div class="value-prop"><span data-icon="lock"></span><div><h3>Secure checkout</h3><p>PCI-compliant payments via major providers.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The essentials</p>
+        <h2>Featured products</h2>
+        <p class="lede">Our most-loved pieces — chosen for how they look on the desk and how they hold up over the years.</p>
+      </div>
+      <div class="product-grid" data-featured></div>
+      <div class="load-more-wrap"><a class="btn btn-secondary" href="shop.html">View all products</a></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="categories">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Shop by category</p>
+        <h2>Four lines. One standard.</h2>
+        <p class="lede">Every collection is designed around the same materials and the same promise.</p>
+      </div>
+      <div class="category-grid" data-categories></div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <div class="split">
+        <div class="split__media"><img src="assets/img/why-us.svg" alt="Close-up of leather, brass and walnut materials" loading="lazy" width="800" height="600"></div>
+        <div>
+          <p class="eyebrow">Why Meridian</p>
+          <h2>Made slowly, so you can work faster.</h2>
+          <p class="lede">We spend a month in prototyping on every product we ship. That is the whole difference.</p>
+          <ul class="split__list">
+            <li><span data-icon="shield"></span><div><strong>Honest materials.</strong><p>Full-grain leather, solid brass, certified woods. No plastic pretending to be premium.</p></div></li>
+            <li><span data-icon="clock"></span><div><strong>Built to be repaired.</strong><p>Every product is designed to be serviced — and covered by a 10-year warranty.</p></div></li>
+            <li><span data-icon="check"></span><div><strong>Small batches, zero waste.</strong><p>We produce in small runs and repurpose off-cuts instead of overproducing.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sm section--dark" aria-label="Key numbers">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat__num">10 yrs</div><div class="stat__label">Warranty on everything</div></div>
+        <div class="stat"><div class="stat__num">4.8/5</div><div class="stat__label">Average from 1,200+ reviews</div></div>
+        <div class="stat"><div class="stat__num">40+</div><div class="stat__label">Countries we ship to</div></div>
+        <div class="stat"><div class="stat__num">98%</div><div class="stat__label">Would recommend a friend</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="testimonials">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Reviews</p>
+        <h2>Trusted by people who care about craft</h2>
+        <p class="lede">Independent reviews from customers who use these products every single day.</p>
+      </div>
+      <div class="testimonial-grid" data-testimonials></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <img class="cta-bg" src="assets/img/cta-band.svg" alt="" loading="lazy" width="1920" height="480">
+    <div class="cta-band__inner">
+      <p class="eyebrow" style="color:#CBA96F">This season's edit</p>
+      <h2>Build a desk worth coming back to.</h2>
+      <p>Save 25% sitewide on orders over $200 with code <strong>SAVE25</strong> at checkout.</p>
+      <a class="btn btn-accent btn-lg" href="shop.html">Shop now</a>
+    </div>
+  </section>
+
+
+  <section class="section" id="faq-preview">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Questions</p>
+        <h2>Before you order</h2>
+        <p class="lede">The answers our support team gives most often.</p>
+      </div>
+      <div class="accordion" data-accordion style="max-width: 820px; margin-inline: auto;">
+        <div class="accordion-item" data-id="hp1">
+          <button class="accordion-toggle" type="button" aria-expanded="false">How long does shipping take? <span data-icon="chevron"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Standard delivery takes 3–5 business days; express takes 1–2. All orders ship from our EU and North America warehouses with full tracking.</div></div>
+        </div>
+        <div class="accordion-item" data-id="hp2">
+          <button class="accordion-toggle" type="button" aria-expanded="false">What is your return policy? <span data-icon="chevron"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">30 days, no questions asked. Items must be unused and in their original packaging — we email you a prepaid return label.</div></div>
+        </div>
+        <div class="accordion-item" data-id="hp3">
+          <button class="accordion-toggle" type="button" aria-expanded="false">Are the materials authentic? <span data-icon="chevron"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Yes. Full-grain leather and solid brass, verified and documented in each product's material card. We list suppliers for every component.</div></div>
+        </div>
+        <div class="accordion-item" data-id="hp4">
+          <button class="accordion-toggle" type="button" aria-expanded="false">What does the warranty cover? <span data-icon="chevron"></span></button>
+          <div class="accordion-panel"><div class="accordion-panel__inner">Manufacturing defects for 10 years. We also offer a lifetime repair service for a flat fee, so your piece can be restored rather than replaced.</div></div>
+        </div>
+      </div>
+      <div class="load-more-wrap"><a class="btn btn-secondary" href="faq.html">Read all FAQs</a></div>
+    </div>
+  </section>
+
+  <section class="section section--sm" aria-label="Newsletter">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <p class="eyebrow">Newsletter</p>
+          <h2>New releases, first.</h2>
+          <p>One email a month. Product drops, material stories and subscriber-only offers.</p>
+        </div>
+        <form class="newsletter-form" data-newsletter novalidate>
+          <div class="field-row">
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <input type="email" id="newsletter-email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn btn-primary" type="submit">Subscribe</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" data-newsletter-consent required>
+            <span>I agree to receive emails from Meridian Supply Co. and understand I can unsubscribe at any time. See our <a href="privacy.html">privacy policy</a>.</span>
+          </label>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Meridian Supply Co. — home">
+          <img src="assets/img/logo.svg" alt="" width="40" height="40">
+          <span class="logo__text">Meridian<em>Supply Co.</em></span>
+        </a>
+        <p>Executive accessories, made properly. Full-grain leather, solid brass and honest materials — designed to outlast trends, not follow them.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><span data-icon="ig"></span></a>
+          <a href="#" aria-label="LinkedIn"><span data-icon="li"></span></a>
+          <a href="#" aria-label="X (Twitter)"><span data-icon="x"></span></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="shop.html">All products</a></li>
+          <li><a href="shop.html?cat=business-bags">Business Bags</a></li>
+          <li><a href="shop.html?cat=desk-accessories">Desk Accessories</a></li>
+          <li><a href="shop.html?cat=writing-instruments">Writing Instruments</a></li>
+          <li><a href="shop.html?cat=office-essentials">Office Essentials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms &amp; conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="returns.html">Shipping &amp; returns</a></li>
+          <li><a href="cookies.html">Cookie policy</a></li>
+          <li><a href="faq.html#warranty">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <div class="footer-contact">
+          <a href="mailto:hello@meridiansupply.co"><span data-icon="mail"></span> hello@meridiansupply.co</a>
+          <a href="tel:+15550100188"><span data-icon="phone"></span> +1 (555) 010-0188</a>
+          <span><span data-icon="clock"></span> Mon–Fri, 9:00–18:00 EST</span>
+          <span><span data-icon="pin"></span> Brooklyn, NY · Amsterdam</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Meridian Supply Co. All rights reserved.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
+
+

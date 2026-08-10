@@ -1,0 +1,18 @@
+{
+  "collection": "FeaturedContent",
+  "description": "Controls which products appear in the Home page \"Featured products\" section (spec §20). Default selection mirrors CONTENT.md §3.",
+  "permissions": "read: everyone; write: admin",
+  "fields": [
+    { "name": "title",       "type": "text", "required": true, "maxLength": 140, "description": "Human-readable label for editors, e.g. \"Featured — Spring edit\"." },
+    { "name": "productRef",  "type": "reference", "required": true, "referencedCollection": "Stores/Products", "description": "Reference to a product in the Wix Stores Products collection." },
+    { "name": "sortOrder",   "type": "number", "required": false, "default": 0, "description": "Order on the home page (1 = first)." },
+    { "name": "visible",     "type": "boolean", "required": false, "default": true }
+  ],
+  "seed": [
+    { "title": "Executive Leather Briefcase (SALE)", "productSlug": "executive-leather-briefcase", "sortOrder": 1 },
+    { "title": "Walnut & Brass Ballpoint (NEW)", "productSlug": "walnut-brass-ballpoint", "sortOrder": 2 },
+    { "title": "Brass Desk Lamp (SALE)", "productSlug": "brass-desk-lamp", "sortOrder": 3 },
+    { "title": "Leather Notebook Cover", "productSlug": "leather-notebook-cover", "sortOrder": 4 }
+  ],
+  "importNote": "The seed rows use productSlug (product slugs from CONTENT.md) for clarity. In Wix Studio, replace the productSlug string with a real reference to the corresponding product row in Stores/Products — the Velo page code (velo/pages/Home.js) reads the productRef reference field. If you prefer to keep slugs, change productRef to a text field and resolve via velo/backend/products.jsw → getProductBySlug()."
+}

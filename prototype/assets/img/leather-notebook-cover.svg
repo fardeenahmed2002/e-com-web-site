@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E0D2"/></linearGradient><linearGradient id="navyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4A6E"/><stop offset="1" stop-color="#0E2E48"/></linearGradient><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBA96F"/><stop offset="1" stop-color="#A67E3F"/></linearGradient><linearGradient id="leathG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A67F57"/><stop offset="1" stop-color="#6B4E33"/></linearGradient></defs><rect width="800" height="800" fill="#FBF9F6"/><rect width="800" height="800" fill="url(#bgG)"/><ellipse cx="400" cy="620" rx="240" ry="28.799999999999997" fill="#123B5A" opacity="0.16"/><g>
+      <rect x="190" y="330" width="420" height="290" rx="12" fill="url(#leathG)"/>
+      <rect x="190" y="330" width="420" height="290" rx="12" fill="none" stroke="#E9D9C3" stroke-width="3" stroke-dasharray="10 8" opacity="0.8"/>
+      <rect x="222" y="358" width="356" height="234" rx="6" fill="#F7F3EB"/>
+      <rect x="222" y="358" width="356" height="234" rx="6" fill="none" stroke="#DDD5C4" stroke-width="1.5"/>
+      <line x1="250" y1="400" x2="460" y2="400" stroke="#B9B2A6" stroke-width="4" stroke-linecap="round"/>
+      <line x1="250" y1="428" x2="520" y2="428" stroke="#B9B2A6" stroke-width="4" stroke-linecap="round"/>
+      <line x1="250" y1="456" x2="490" y2="456" stroke="#B9B2A6" stroke-width="4" stroke-linecap="round"/>
+      <rect x="400" y="360" width="178" height="42" rx="8" fill="url(#brassG)"/>
+      <text x="489" y="387" font-family="Georgia, serif" font-size="16" fill="#fff" text-anchor="middle" letter-spacing="2">MERIDIAN</text>
+    </g></svg>

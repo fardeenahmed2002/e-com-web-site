@@ -1,0 +1,19 @@
+{
+  "collection": "Testimonials",
+  "description": "Customer testimonials rendered on the Home page testimonial band (and reusable on About). Mirrors CONTENT.md §4 and DATA.testimonials.",
+  "permissions": "read: everyone; write: admin",
+  "fields": [
+    { "name": "quote",      "type": "text",   "required": true, "maxLength": 500, "description": "The testimonial text. Keep the quotation marks out of the field." },
+    { "name": "author",     "type": "text",   "required": true, "maxLength": 80 },
+    { "name": "role",       "type": "text",   "required": false, "maxLength": 120, "description": "E.g. \"Managing Partner, NYC\"." },
+    { "name": "rating",     "type": "number", "required": true, "min": 1, "max": 5, "default": 5, "description": "1–5 stars." },
+    { "name": "sortOrder",  "type": "number", "required": false, "default": 0 },
+    { "name": "visible",    "type": "boolean", "required": false, "default": true }
+  ],
+  "seed": [
+    { "quote": "The briefcase has survived two years of daily commutes and still looks new. Worth every cent.", "author": "Daniel R.", "role": "Managing Partner, NYC", "rating": 5, "sortOrder": 1 },
+    { "quote": "Meridian replaced my entire desk setup. The lamp alone changed how my office feels — refined and calm.", "author": "Priya S.", "role": "Product Lead, Toronto", "rating": 5, "sortOrder": 2 },
+    { "quote": "Customer service responded within the hour and the return was painless. Rare and refreshing.", "author": "Marcus T.", "role": "Consultant, London", "rating": 4, "sortOrder": 3 },
+    { "quote": "I've gifted three pens. Every recipient asked where they came from.", "author": "Elena V.", "role": "Executive Director, Berlin", "rating": 5, "sortOrder": 4 }
+  ]
+}

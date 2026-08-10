@@ -1,0 +1,30 @@
+/* ============================================================
+   site-config.jsw — central site configuration (Velo backend)
+   Update values here once; both pages and backend import them.
+   Mirrors prototype js/data.js → DATA.shopConfig.
+   ============================================================ */
+
+export const siteConfig = {
+  brand: 'Meridian Supply Co.',
+  supportEmail: 'support@meridiansupply.example',     // CHANGE: real inbox
+  supportPhone: '+1 (555) 010-2200',                  // CHANGE: real number
+  supportHours: 'Mon–Fri 9:00–18:00 (US Pacific)',
+
+  /* Shipping / tax (demo values — configure real rates in Wix Stores) */
+  freeShippingThreshold: 150,   // free standard shipping at/above this subtotal
+  flatShippingRate: 8.95,       // demo flat rate below the threshold
+  taxNote: 'Configure real tax regions in Wix Stores > Tax.',
+
+  /* GDPR / data retention */
+  contactEnquiriesCollection: 'ContactEnquiries',
+  retentionDays: 365,           // auto-purge contact enquiries after 1 year
+
+  /* CMS collections (must match cms/*.collection.json) */
+  collections: {
+    faq: 'FAQ',
+    testimonials: 'Testimonials',
+    team: 'Team',
+    featured: 'FeaturedContent',
+    products: 'Stores/Products',
+  },
+};

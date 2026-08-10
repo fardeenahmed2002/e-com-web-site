@@ -1,0 +1,54 @@
+/* ============================================================
+   analytics.jsw — lightweight first-party event log
+   For production, prefer Wix's built-in Analytics or GA4
+   (Settings → Marketing → Analytics). This module is a simple
+   first-party alternative: log key funnel events without a
+   third-party cookie. Requires the 'AnalyticsEvents' collection
+   (admin-only write; fields: event, payload, createdAt).
+   ============================================================ */
+import wixData from 'wix-data';
+
+const COLLECTION = 'AnalyticsEvents';
+
+/* ---------- Log an event ------------------------------------
+   event: string key, e.g. 'view_product', 'add_to_cart', 'search'
+   payload: plain object (JSON-serialisable)                    */
+export async function logEvent(event, payload = {}) {
+  try {
+    await wixData.insert(COLLECTION, {
+      event,
+      payload: JSON.stringify(payload),
+      createdAt: new Date(),
+    });
+    return { ok: true };
+  } catch (e) {
+    console.error('[analytics] failed to log', event, e);
+    return { ok: false };
+  }
+}
+
+/* ---------- Export last N days of events (admin dashboards) -- */
+export async function getEvents(days = 30, limit = 500) {
+  const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const results = await wixData.query(COLLECTION)
+    .gt('createdAt', cutoff)
+    .descending('createdAt')
+    .limit(limit)
+    .find();
+  return results.items.map((item) => ({
+    event: item.event,
+    payload: JSON.parse(item.payload || '{}'),
+    createdAt: item.createdAt,
+  }));
+}
+
+/* ---------- Standard funnel events (call from page code) ----- */
+export function eventViewProduct(productId, name) {
+  return logEvent('view_product', { productId, name });
+}
+export function eventAddToCart(productId, name, qty) {
+  return logEvent('add_to_cart', { productId, name, qty });
+}
+export function eventSearch(term, results) {
+  return logEvent('search', { term, results });
+}

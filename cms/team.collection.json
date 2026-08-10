@@ -1,0 +1,18 @@
+{
+  "collection": "Team",
+  "description": "Team members rendered on the About page team grid. Mirrors CONTENT.md §6 and DATA.team.",
+  "permissions": "read: everyone; write: admin",
+  "fields": [
+    { "name": "name",       "type": "text",  "required": true, "maxLength": 80 },
+    { "name": "role",       "type": "text",  "required": true, "maxLength": 120, "description": "Job title, e.g. \"Head of Product\"." },
+    { "name": "bio",        "type": "text",  "required": false, "maxLength": 400, "description": "One or two sentences." },
+    { "name": "photo",      "type": "image", "required": false, "description": "Headshot. Until real photos exist, render the initials avatar as in the prototype." },
+    { "name": "sortOrder",  "type": "number", "required": false, "default": 0 }
+  ],
+  "seed": [
+    { "name": "Adrian Cole", "role": "Founder & CEO", "bio": "Former industrial designer; founded Meridian in 2016.", "sortOrder": 1 },
+    { "name": "Nadia Haddad", "role": "Head of Product", "bio": "Obsessive about materials and ergonomics.", "sortOrder": 2 },
+    { "name": "Tomás Ferreira", "role": "Operations Lead", "bio": "Keeps the warehouse and shipping precise.", "sortOrder": 3 },
+    { "name": "Leila Nguyen", "role": "Customer Experience", "bio": "Real humans, fast answers.", "sortOrder": 4 }
+  ]
+}

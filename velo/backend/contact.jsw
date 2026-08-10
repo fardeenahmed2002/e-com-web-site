@@ -1,0 +1,74 @@
+/* ============================================================
+   contact.jsw — contact form handling (Velo backend)
+   - Validates submissions (defense against junk/bots)
+   - Stores ONLY consenting submissions (GDPR) and auto-purges
+   - Notifies the support inbox via email.jsw
+   ============================================================ */
+import wixData from 'wix-data';
+import { siteConfig } from './site-config.jsw';
+import { sendContactNotification } from './email.jsw';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* ---------- Public: submit the contact form -----------------
+   Called from pages/Contact.js.
+   Returns { success:true, id } or throws with a safe message. */
+export async function submitContactEnquiry(enquiry = {}) {
+  const errors = {};
+
+  if (!enquiry.name || !enquiry.name.trim()) errors.name = 'Please enter your name.';
+  if (!enquiry.email || !EMAIL_RE.test(enquiry.email)) errors.email = 'Enter a valid email address.';
+  if (!enquiry.topic) errors.topic = 'Choose a topic.';
+  if (!enquiry.message || enquiry.message.trim().length < 10) errors.message = 'Please write a message (min. 10 characters).';
+  if (!enquiry.consent) errors.consent = 'Please accept the privacy notice (required by law).';
+
+  if (Object.keys(errors).length) {
+    const err = new Error('Validation failed');
+    err.errors = errors;
+    throw err;
+  }
+
+  const record = {
+    name: enquiry.name.trim(),
+    email: enquiry.email.trim(),
+    phone: (enquiry.phone || '').trim(),
+    topic: enquiry.topic,
+    message: enquiry.message.trim(),
+    consent: true,
+    sourcePage: enquiry.sourcePage || '/contact',
+    createdAt: new Date(),
+  };
+
+  const inserted = await wixData.insert(siteConfig.contactEnquiriesCollection, record);
+
+  // Fire-and-forget notification; do not block the user on email failure.
+  sendContactNotification(record).catch((e) => {
+    console.error('[contact] email notification failed', e);
+  });
+
+  return { success: true, id: inserted._id };
+}
+
+/* ---------- Scheduled job: GDPR auto-purge -------------------
+   Create a scheduled job (Settings → Scheduled Jobs) that runs
+   daily and calls this function to delete stale enquiries.     */
+export async function purgeOldEnquiries() {
+  const cutoff = new Date(Date.now() - siteConfig.retentionDays * 24 * 60 * 60 * 1000);
+  let removed = 0;
+
+  // Wix queries return at most 50 items per page; loop until empty.
+  let results = await wixData.query(siteConfig.contactEnquiriesCollection)
+    .lt('createdAt', cutoff)
+    .limit(50)
+    .find();
+
+  while (results.items.length) {
+    await wixData.removeBulk(siteConfig.contactEnquiriesCollection, results.items.map((i) => i._id));
+    removed += results.items.length;
+    results = await wixData.query(siteConfig.contactEnquiriesCollection)
+      .lt('createdAt', cutoff)
+      .limit(50)
+      .find();
+  }
+  return { removed };
+}

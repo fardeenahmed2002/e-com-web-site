@@ -1,0 +1,27 @@
+{
+  "collection": "FAQ",
+  "description": "FAQ entries rendered on the FAQ page (accordion, search, category filter). Mirrors CONTENT.md §5 and prototype js/data.js → DATA.faqs.",
+  "permissions": "read: everyone; write: admin",
+  "fields": [
+    { "name": "title",        "type": "text",     "required": true, "maxLength": 140, "description": "Question shown in the accordion header." },
+    { "name": "answer",       "type": "richText", "required": true, "description": "Answer body. May contain links (e.g., to shipping & returns)." },
+    { "name": "category",     "type": "text",     "required": true, "allowedValues": ["Orders", "Shipping", "Payments", "Returns", "Products", "Account"], "default": "Orders" },
+    { "name": "sortOrder",    "type": "number",   "required": false, "default": 0, "description": "Display order within a category." },
+    { "name": "visible",      "type": "boolean",  "required": false, "default": true }
+  ],
+  "seed": [
+    { "title": "How do I track my order?", "category": "Orders", "sortOrder": 1, "answer": "A tracking link is emailed when your order ships. You can also find it under your order confirmation." },
+    { "title": "Can I modify or cancel my order?", "category": "Orders", "sortOrder": 2, "answer": "Yes, within 2 hours of placing it. Contact support with your order number." },
+    { "title": "How long does shipping take?", "category": "Shipping", "sortOrder": 1, "answer": "Standard 3–5 business days; express 1–2. All orders ship from our EU/NA warehouses with tracking." },
+    { "title": "Do you ship internationally?", "category": "Shipping", "sortOrder": 2, "answer": "Yes, to 40+ countries. Duties are calculated at checkout." },
+    { "title": "How much is shipping?", "category": "Shipping", "sortOrder": 3, "answer": "Free on orders over $150; otherwise a flat $8.95." },
+    { "title": "What payment methods do you accept?", "category": "Payments", "sortOrder": 1, "answer": "Major cards, PayPal, and Apple Pay (via Wix Payments)." },
+    { "title": "Is checkout secure?", "category": "Payments", "sortOrder": 2, "answer": "Yes. All payments are processed on Wix’s PCI-compliant platform." },
+    { "title": "Can I return a product?", "category": "Returns", "sortOrder": 1, "answer": "Yes, 30 days, no questions asked. Items must be unused." },
+    { "title": "How do I start a return?", "category": "Returns", "sortOrder": 2, "answer": "Email support or use the contact form; we send a prepaid label." },
+    { "title": "Are materials authentic?", "category": "Products", "sortOrder": 1, "answer": "Yes. Full-grain leather and solid brass, verified and documented in each product’s material card." },
+    { "title": "What does the warranty cover?", "category": "Products", "sortOrder": 2, "answer": "Manufacturing defects for 10 years. We also offer a lifetime repair service for a flat fee." },
+    { "title": "Do I need an account to buy?", "category": "Account", "sortOrder": 1, "answer": "No. Guest checkout is available." },
+    { "title": "What are the benefits of an account?", "category": "Account", "sortOrder": 2, "answer": "Order history, faster checkout, and early access." }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E0D2"/></linearGradient><linearGradient id="navyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4A6E"/><stop offset="1" stop-color="#0E2E48"/></linearGradient><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBA96F"/><stop offset="1" stop-color="#A67E3F"/></linearGradient><linearGradient id="leathG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A67F57"/><stop offset="1" stop-color="#6B4E33"/></linearGradient></defs><rect width="800" height="600" fill="#FBF9F6"/><rect width="800" height="600" fill="url(#bgG)"/><ellipse cx="400" cy="470" rx="220" ry="26.4" fill="#123B5A" opacity="0.16"/><g>
+      <path d="M400 300 q0 -58 52 -58 q52 0 52 58" fill="none" stroke="url(#leathG)" stroke-width="20" stroke-linecap="round"/>
+      <rect x="230" y="300" width="340" height="160" rx="14" fill="url(#leathG)"/>
+      <rect x="245" y="315" width="310" height="130" rx="10" fill="none" stroke="#E9D9C3" stroke-width="3" stroke-dasharray="9 8" opacity="0.8"/>
+      <rect x="360" y="360" width="80" height="26" rx="13" fill="url(#brassG)"/>
+    </g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E0D2"/></linearGradient><linearGradient id="navyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4A6E"/><stop offset="1" stop-color="#0E2E48"/></linearGradient><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBA96F"/><stop offset="1" stop-color="#A67E3F"/></linearGradient><linearGradient id="leathG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A67F57"/><stop offset="1" stop-color="#6B4E33"/></linearGradient></defs><rect width="800" height="600" fill="#FBF9F6"/><rect width="800" height="600" fill="url(#bgG)"/><ellipse cx="400" cy="470" rx="220" ry="26.4" fill="#123B5A" opacity="0.16"/><g>
+      <circle cx="400" cy="240" r="96" fill="url(#brassG)" opacity="0.14"/>
+      <path d="M400 380 q-8 46 54 46 q70 0 78 -70" fill="none" stroke="url(#brassG)" stroke-width="22" stroke-linecap="round"/>
+      <path d="M400 180 q-54 0 -54 52 q54 32 108 0 q0 -52 -54 -52 z" fill="url(#brassG)"/>
+      <rect x="180" y="420" width="440" height="22" rx="11" fill="url(#brassG)"/>
+      <rect x="230" y="330" width="300" height="94" rx="10" fill="url(#leathG)"/>
+      <rect x="250" y="356" width="92" height="52" rx="7" fill="#3A2A1B"/>
+      <rect x="356" y="356" width="92" height="52" rx="7" fill="#3A2A1B"/>
+      <rect x="462" y="346" width="46" height="62" rx="7" fill="#3A2A1B"/>
+    </g></svg>

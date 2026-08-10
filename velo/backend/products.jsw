@@ -1,0 +1,101 @@
+/* ============================================================
+   products.jsw — catalog helpers (Velo backend)
+   Queries run server-side against the Wix Stores Products
+   collection so pages stay thin and data stays consistent.
+   ============================================================ */
+import wixData from 'wix-data';
+import { siteConfig } from './site-config.jsw';
+
+const PRODUCTS = siteConfig.collections.products;
+
+/* ---------- Featured products for the Home page -------------
+   Reads the FeaturedContent CMS collection (editor-controlled)
+   and resolves each row's productRef to the full product.     */
+export async function getFeaturedProducts() {
+  const featured = await wixData.query(siteConfig.collections.featured)
+    .eq('visible', true)
+    .ascending('sortOrder')
+    .find();
+
+  const products = [];
+  for (const item of featured.items) {
+    if (!item.productRef) continue;
+    try {
+      const product = await wixData.get(PRODUCTS, item.productRef);
+      if (product && product.visible !== false) products.push(product);
+    } catch (err) {
+      // Product hidden or removed — skip silently.
+    }
+  }
+  return products;
+}
+
+/* ---------- Related products (Product page) -----------------
+   Same category, excluding the current product.              */
+export async function getRelatedProducts(productId, limit = 4) {
+  let product;
+  try {
+    product = await wixData.get(PRODUCTS, productId);
+  } catch (err) {
+    return [];
+  }
+  const cats = (product.productCategories || []).map((c) => c.id);
+  if (!cats.length) return [];
+
+  const results = await wixData.query(PRODUCTS)
+    .contains('productCategories', { id: cats[0] })
+    .ne('_id', productId)
+    .eq('visible', true)
+    .limit(limit)
+    .find();
+
+  return results.items;
+}
+
+/* ---------- On-sale products (optional band) ---------------- */
+export async function getOnSaleProducts(limit = 4) {
+  const results = await wixData.query(PRODUCTS)
+    .gt('discount', 0)
+    .eq('visible', true)
+    .limit(limit)
+    .find();
+  return results.items;
+}
+
+/* ---------- Search (Shop page) -------------------------------
+   text: matches name or description
+   categoryId: optional Stores category id
+   priceRange: [min, max] optional
+   sortBy: 'priceAsc' | 'priceDesc' | 'rating' | 'name'       */
+export async function searchProducts({ text = '', categoryId = '', priceRange = null, sortBy = 'priceAsc', limit = 12, skip = 0 } = {}) {
+  let query = wixData.query(PRODUCTS).eq('visible', true);
+
+  if (text) {
+    query = query.contains('name', text).or(query.contains('description', text));
+  }
+  if (categoryId) {
+    query = query.contains('productCategories', { id: categoryId });
+  }
+  if (priceRange && Array.isArray(priceRange)) {
+    query = query.gte('numericPrice', priceRange[0]).lte('numericPrice', priceRange[1]);
+  }
+
+  switch (sortBy) {
+    case 'priceDesc': query = query.descending('numericPrice'); break;
+    case 'rating':   query = query.descending('numericRating'); break;
+    case 'name':     query = query.ascending('name'); break;
+    default:         query = query.ascending('numericPrice'); break;
+  }
+
+  return query.skip(skip).limit(limit).find();
+}
+
+/* ---------- Lookup helpers ---------------------------------- */
+export async function getProductById(productId) {
+  return wixData.get(PRODUCTS, productId);
+}
+
+export async function getProductBySlug(slug) {
+  const res = await wixData.query(PRODUCTS).eq('slug', slug).eq('visible', true).limit(1).find();
+  return res.items[0] || null;
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><defs><linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8E0D2"/></linearGradient><linearGradient id="navyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B4A6E"/><stop offset="1" stop-color="#0E2E48"/></linearGradient><linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBA96F"/><stop offset="1" stop-color="#A67E3F"/></linearGradient><linearGradient id="leathG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A67F57"/><stop offset="1" stop-color="#6B4E33"/></linearGradient></defs><rect width="800" height="800" fill="#FBF9F6"/><rect width="800" height="800" fill="url(#bgG)"/><ellipse cx="400" cy="620" rx="250" ry="30" fill="#123B5A" opacity="0.16"/><g>
+      <path d="M180 380 q0 -40 40 -40 h360 q40 0 40 40 v150 q0 60 -70 60 h-300 q-70 0 -70 -60 z" fill="url(#leathG)"/>
+      <path d="M180 380 q0 -40 40 -40 h360 q40 0 40 40 v150 q0 60 -70 60 h-300 q-70 0 -70 -60 z" fill="none" stroke="#E9D9C3" stroke-width="3" stroke-dasharray="10 8" opacity="0.8"/>
+      <circle cx="320" cy="470" r="52" fill="none" stroke="url(#brassG)" stroke-width="8"/>
+      <rect x="280" y="416" width="80" height="12" rx="6" fill="url(#brassG)"/>
+      <rect x="300" y="430" width="8" height="70" rx="4" fill="url(#brassG)"/>
+      <rect x="392" y="448" width="6" height="44" rx="3" fill="url(#brassG)"/>
+      <circle cx="395" cy="444" r="9" fill="url(#brassG)"/>
+      <circle cx="460" cy="470" r="26" fill="none" stroke="#8C6B4A" stroke-width="7"/>
+      <circle cx="460" cy="470" r="26" fill="none" stroke="url(#brassG)" stroke-width="3" stroke-dasharray="6 5"/>
+    </g></svg>
