@@ -76,8 +76,8 @@ input, select, textarea { font: inherit; }
 .section--alt { background: var(--surface-alt); }
 .section--dark { background: var(--surface-dark); color: #EAF0F5; }
 .section--dark h1, .section--dark h2, .section--dark h3 { color: #fff; }
-.section--dark .stat__num { color: #fff; }
-.section--dark .stat__label { color: rgba(234, 240, 245, 0.75); }
+.section--dark .stat__num { color: #ffffff !important; }
+.section--dark .stat__label { color: rgba(234, 240, 245, 0.85) !important; }
 .section--sm { padding-block: 64px; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -448,12 +448,41 @@ input, select, textarea { font: inherit; }
 .page-header { background: var(--surface-alt); padding-block: 48px; border-bottom: 1px solid var(--border); }
 .page-header h1 { margin-bottom: 8px; }
 .page-header .lede { margin: 0; }
-.breadcrumbs { display: flex; align-items: center; gap: 8px; list-style: none; padding: 0; margin: 0 0 14px; font-size: 13px; color: var(--text-3); flex-wrap: wrap; }
-.breadcrumbs li { display: inline-flex; align-items: center; gap: 8px; }
-.breadcrumbs li + li::before { content: "/"; color: var(--border-2); }
-.breadcrumbs a { color: var(--text-2); text-decoration: none; }
-.breadcrumbs a:hover { color: var(--navy-700); }
-.breadcrumbs [aria-current] { color: var(--navy-700); font-weight: 600; }
+.breadcrumbs, ol.breadcrumbs {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 14px !important;
+  font-size: 13px !important;
+  color: var(--text-3) !important;
+  flex-wrap: wrap !important;
+}
+.breadcrumbs li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  list-style-type: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.breadcrumbs li + li::before {
+  content: "/" !important;
+  color: var(--border-2) !important;
+}
+.breadcrumbs a {
+  color: var(--text-2) !important;
+  text-decoration: none !important;
+}
+.breadcrumbs a:hover {
+  color: var(--navy-700) !important;
+  text-decoration: underline !important;
+}
+.breadcrumbs [aria-current] {
+  color: var(--navy-700) !important;
+  font-weight: 600 !important;
+}
 
 /* ---------- 17. Shop layout ---------- */
 .shop-layout { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
@@ -487,16 +516,37 @@ input, select, textarea { font: inherit; }
 .form-grid .span-2 { grid-column: 1 / -1; }
 .field { display: grid; gap: 8px; }
 .field label { font-size: 13.5px; font-weight: 500; color: var(--navy-900); }
-.field input, .field select, .field textarea {
+.field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
   width: 100%; min-height: 48px; padding: 0 14px;
   border: 1px solid var(--border-2); border-radius: var(--radius-sm); background: #fff;
   transition: border 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 .field textarea { padding-block: 12px; min-height: 140px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 3px rgba(27, 74, 110, 0.15); }
+.field input:not([type="checkbox"]):not([type="radio"]):focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--navy-600); box-shadow: 0 0 0 3px rgba(27, 74, 110, 0.15); }
 .field .hint { font-size: 12.5px; color: var(--text-3); }
 .field input.is-invalid, .field textarea.is-invalid { border-color: var(--error); }
 .field-error { font-size: 13px; color: var(--error); margin: 0; }
+
+label.check, .check {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  color: var(--text-2) !important;
+  line-height: 1.45 !important;
+  cursor: pointer;
+}
+label.check input[type="checkbox"], .check input[type="checkbox"], input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  margin-top: 3px !important;
+  flex-shrink: 0 !important;
+  accent-color: var(--navy-700);
+  cursor: pointer;
+}
 .check input.is-invalid { outline: 2px solid var(--error); border-radius: 2px; }
 
 /* ---------- 19. Product detail ---------- */
